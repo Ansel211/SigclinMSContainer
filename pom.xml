@@ -52,7 +52,7 @@
     <module>SigclinMSConfig</module>
     <module>SigclinMSEureka</module>
     <module>SigclinMSGateway</module>
-    <module>SigclinMSStudent</module>
-    <module>SigclinMSCourse</module>
+    <module>SigclinMSCitas</module>
+    <module>SigclinMSPacientes</module>
   </modules>
 </project>

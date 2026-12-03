@@ -1,0 +1,53 @@
+server:
+  port: ${PORT}
+
+spring:
+  application:
+    name: SigclinMSCitas
+  config:
+    import:
+      - 'optional:configserver:http://localhost:8888'
+      - 'optional:file:SigclinMSCitas/.env[.properties]'
+      - 'optional:file:.env[.properties]'
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+
+springdoc:
+  swagger-ui:
+    path: /docs
+
+# Actuator
+management:
+  # Habilitar endpoints de Actuator
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,beans
+  # Mostrar detalles del estado de salud
+  endpoint:
+    health:
+      show-details: always
+  # Puerto de administración
+  server:
+    port: 8881
+  # Habilitar que el actuator lea variables del entorno para /actuator/info
+  info:
+    env:
+      enabled: true
+
+# Información expuesta en /actuator/info
+info:
+  app:
+    name: ${spring.application.name}
+    description: "Microservicio Citas"
+    version: 1.0.0
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
