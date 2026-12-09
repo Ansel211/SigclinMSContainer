@@ -7,25 +7,28 @@ spring:
   cloud:
     gateway:
       server:
-        webmvc:
+        webflux:
+          default-filters:
+            - AddRequestHeader=X-Gateway-Request, true
           routes:
             - id: citas
               uri: lb://SIGCLINMSCITAS
               predicates:
                 - Path=/cita/**
               filters:
-                - AddRequestHeader=X-Gateway-Request, true
                 - RewritePath=/cita/(?<segment>.*), /api/cita/$\{segment}
             - id: pacientes
               uri: lb://SIGCLINMSPACIENTES
               predicates:
                 - Path=/paciente/**
               filters:
-                - AddRequestHeader=X-Gateway-Request, true
                 - RewritePath=/paciente/(?<segment>.*), /api/paciente/$\{segment}
 
 eureka:
+  instance:
+    hostname: localhost
   client:
     register-with-eureka: false
+    fetch-registry: true
     serviceUrl:
       defaultZone: http://localhost:8761/eureka/
