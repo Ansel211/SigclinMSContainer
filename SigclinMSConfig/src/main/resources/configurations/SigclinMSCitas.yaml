@@ -1,6 +1,18 @@
+server:
+  port: 8081
+
 spring:
   application:
     name: SigclinMSCitas
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+
+springdoc:
+  swagger-ui:
+    path: /docs
 
 eureka:
   instance:

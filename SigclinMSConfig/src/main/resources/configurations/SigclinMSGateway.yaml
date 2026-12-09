@@ -6,22 +6,23 @@ spring:
     name: SigclinMSGateway
   cloud:
     gateway:
-      mvc:
-        routes:
-          - id: citas
-            uri: lb://SIGCLINMSCITAS
-            predicates:
-              - Path=/cita/**
-            filters:
-              - AddRequestHeader=X-Gateway-Request, true
-              - RewritePath=/cita/(?<segment>.*), /api/cita/$\{segment}
-          - id: pacientes
-            uri: lb://SIGCLINMSPACIENTES
-            predicates:
-              - Path=/paciente/**
-            filters:
-              - AddRequestHeader=X-Gateway-Request, true
-              - RewritePath=/paciente/(?<segment>.*), /api/paciente/$\{segment}
+      server:
+        webmvc:
+          routes:
+            - id: citas
+              uri: lb://SIGCLINMSCITAS
+              predicates:
+                - Path=/cita/**
+              filters:
+                - AddRequestHeader=X-Gateway-Request, true
+                - RewritePath=/cita/(?<segment>.*), /api/cita/$\{segment}
+            - id: pacientes
+              uri: lb://SIGCLINMSPACIENTES
+              predicates:
+                - Path=/paciente/**
+              filters:
+                - AddRequestHeader=X-Gateway-Request, true
+                - RewritePath=/paciente/(?<segment>.*), /api/paciente/$\{segment}
 
 eureka:
   client:
