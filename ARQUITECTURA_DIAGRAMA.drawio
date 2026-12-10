@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="arquitectura-sigclin" name="Arquitectura SIGCLIN">
+    <mxGraphModel dx="1460" dy="1140" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1460" pageHeight="1140" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ecosistema" value="Ecosistema Microservicios" style="swimlane;whiteSpace=wrap;html=1;startSize=36;fontSize=16;fontStyle=1;fontColor=#333333;fillColor=#EEEEEE;swimlaneFillColor=#FFFFFF;strokeColor=#666666;strokeWidth=1.5;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="240" y="40" width="1160" height="880" as="geometry" />
+        </mxCell>
+        <mxCell id="titulo-servicios" value="&lt;span style=&quot;font-size:12.5px;color:#555555;font-weight:bold;&quot;&gt;Microservicios de negocio&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=12.5;" vertex="1" parent="ecosistema">
+          <mxGeometry x="603.5" y="46.5" width="173" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="titulo-bases" value="&lt;span style=&quot;font-size:12.5px;color:#555555;font-weight:bold;&quot;&gt;Base de datos por servicio&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=12.5;" vertex="1" parent="ecosistema">
+          <mxGeometry x="962" y="46.5" width="176" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway" value="&lt;span style=&quot;font-size:14px;color:#222222;font-weight:bold;&quot;&gt;API GATEWAY (8080)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#666666;&quot;&gt;SigclinMSGateway&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#666666;&quot;&gt;Spring Cloud Gateway&lt;/span&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;container=1;recursiveResize=0;collapsible=0;fillColor=#FFF7E8;strokeColor=#F39C12;strokeWidth=3;verticalAlign=bottom;spacingBottom=8;fontSize=11;" vertex="1" parent="ecosistema">
+          <mxGeometry x="140" y="367" width="200" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway-icono" value="" style="shape=image;html=1;imageAspect=0;aspect=fixed;editable=0;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIzMSIgZmlsbD0iIzZEQjMzRiIvPjxwYXRoIGQ9Ik0zMiAxM3YxOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMS41IDIwLjVhMTYgMTYgMCAxIDAgMjEgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==;" vertex="1" parent="gateway">
+          <mxGeometry x="72" y="12" width="56" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" value="&lt;span style=&quot;font-size:13px;color:#222222;font-weight:bold;&quot;&gt;AUTH SERVICE (8084)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#666666;&quot;&gt;SigclinMSAuth&lt;/span&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;container=1;recursiveResize=0;fillColor=#FFFFFF;strokeColor=#6DB33F;strokeWidth=2;verticalAlign=bottom;spacingBottom=8;fontSize=11;" vertex="1" parent="ecosistema">
+          <mxGeometry x="580" y="80" width="220" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="auth-icono" value="" style="shape=image;html=1;imageAspect=0;aspect=fixed;editable=0;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIzMSIgZmlsbD0iIzZEQjMzRiIvPjxwYXRoIGQ9Ik0zMiAxM3YxOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMS41IDIwLjVhMTYgMTYgMCAxIDAgMjEgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==;" vertex="1" parent="auth">
+          <mxGeometry x="88" y="8" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="db-auth" value="&lt;span style=&quot;font-size:12px;color:#FFFFFF;font-weight:bold;&quot;&gt;auth_db (5433)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#DCE6F0;&quot;&gt;PostgreSQL 16&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#B9CCE0;&quot;&gt;postgres-auth&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#336791;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=10.5;" vertex="1" parent="ecosistema">
+          <mxGeometry x="970" y="86" width="160" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="medicos" value="&lt;span style=&quot;font-size:13px;color:#222222;font-weight:bold;&quot;&gt;MEDICOS SERVICE (8083)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#666666;&quot;&gt;SigclinMSMedicos&lt;/span&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;container=1;recursiveResize=0;fillColor=#FFFFFF;strokeColor=#6DB33F;strokeWidth=2;verticalAlign=bottom;spacingBottom=8;fontSize=11;" vertex="1" parent="ecosistema">
+          <mxGeometry x="580" y="240" width="220" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="medicos-icono" value="" style="shape=image;html=1;imageAspect=0;aspect=fixed;editable=0;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIzMSIgZmlsbD0iIzZEQjMzRiIvPjxwYXRoIGQ9Ik0zMiAxM3YxOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMS41IDIwLjVhMTYgMTYgMCAxIDAgMjEgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==;" vertex="1" parent="medicos">
+          <mxGeometry x="88" y="8" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="db-medicos" value="&lt;span style=&quot;font-size:12px;color:#FFFFFF;font-weight:bold;&quot;&gt;medicos_db (5434)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#DCE6F0;&quot;&gt;PostgreSQL 16&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#B9CCE0;&quot;&gt;postgres-medicos&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#336791;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=10.5;" vertex="1" parent="ecosistema">
+          <mxGeometry x="970" y="246" width="160" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="citas" value="&lt;span style=&quot;font-size:13px;color:#222222;font-weight:bold;&quot;&gt;CITAS SERVICE (8081)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#666666;&quot;&gt;SigclinMSCitas&lt;/span&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;container=1;recursiveResize=0;fillColor=#FFFFFF;strokeColor=#6DB33F;strokeWidth=2;verticalAlign=bottom;spacingBottom=8;fontSize=11;" vertex="1" parent="ecosistema">
+          <mxGeometry x="580" y="400" width="220" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="citas-icono" value="" style="shape=image;html=1;imageAspect=0;aspect=fixed;editable=0;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIzMSIgZmlsbD0iIzZEQjMzRiIvPjxwYXRoIGQ9Ik0zMiAxM3YxOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMS41IDIwLjVhMTYgMTYgMCAxIDAgMjEgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==;" vertex="1" parent="citas">
+          <mxGeometry x="88" y="8" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="db-citas" value="&lt;span style=&quot;font-size:12px;color:#FFFFFF;font-weight:bold;&quot;&gt;citas_db (5436)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#DCE6F0;&quot;&gt;PostgreSQL 16&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#B9CCE0;&quot;&gt;postgres-citas&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#336791;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=10.5;" vertex="1" parent="ecosistema">
+          <mxGeometry x="970" y="406" width="160" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="pacientes" value="&lt;span style=&quot;font-size:13px;color:#222222;font-weight:bold;&quot;&gt;PACIENTES SERVICE (8082)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#666666;&quot;&gt;SigclinMSPacientes&lt;/span&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;container=1;recursiveResize=0;fillColor=#FFFFFF;strokeColor=#6DB33F;strokeWidth=2;verticalAlign=bottom;spacingBottom=8;fontSize=11;" vertex="1" parent="ecosistema">
+          <mxGeometry x="580" y="560" width="220" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="pacientes-icono" value="" style="shape=image;html=1;imageAspect=0;aspect=fixed;editable=0;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIzMSIgZmlsbD0iIzZEQjMzRiIvPjxwYXRoIGQ9Ik0zMiAxM3YxOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMS41IDIwLjVhMTYgMTYgMCAxIDAgMjEgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==;" vertex="1" parent="pacientes">
+          <mxGeometry x="88" y="8" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="db-pacientes" value="&lt;span style=&quot;font-size:12px;color:#FFFFFF;font-weight:bold;&quot;&gt;pacientes_db (5435)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#DCE6F0;&quot;&gt;PostgreSQL 16&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#B9CCE0;&quot;&gt;postgres-pacientes&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#336791;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=10.5;" vertex="1" parent="ecosistema">
+          <mxGeometry x="970" y="566" width="160" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="clinica" value="&lt;span style=&quot;font-size:13px;color:#222222;font-weight:bold;&quot;&gt;CLINICA SERVICE (8085)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#666666;&quot;&gt;SigclinMSClinica&lt;/span&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;container=1;recursiveResize=0;fillColor=#FFFFFF;strokeColor=#6DB33F;strokeWidth=2;verticalAlign=bottom;spacingBottom=8;fontSize=11;" vertex="1" parent="ecosistema">
+          <mxGeometry x="580" y="720" width="220" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="clinica-icono" value="" style="shape=image;html=1;imageAspect=0;aspect=fixed;editable=0;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIzMSIgZmlsbD0iIzZEQjMzRiIvPjxwYXRoIGQ9Ik0zMiAxM3YxOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMS41IDIwLjVhMTYgMTYgMCAxIDAgMjEgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==;" vertex="1" parent="clinica">
+          <mxGeometry x="88" y="8" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="db-clinica" value="&lt;span style=&quot;font-size:12px;color:#FFFFFF;font-weight:bold;&quot;&gt;clinica_db (5437)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#DCE6F0;&quot;&gt;PostgreSQL 16&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#B9CCE0;&quot;&gt;postgres-clinica&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#336791;strokeColor=#1F4E79;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=10.5;" vertex="1" parent="ecosistema">
+          <mxGeometry x="970" y="726" width="160" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="nota-gateway" value="&lt;span style=&quot;font-size:11.5px;color:#222222;font-weight:bold;&quot;&gt;Dentro del gateway&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;• CORS: solo http://localhost:4200&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;• JwtAuthenticationFilter: valida el&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;   JWT (401 si falta o no es válido);&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;   /auth/login y Swagger son públicos&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;• Agrega X-Gateway-Request y los&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;   datos del usuario (X-User-*)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;• /x/** → lb://SERVICIO, reescrito a&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;   /api/x/**&lt;/span&gt;" style="shape=note;size=12;html=1;fillColor=#FFF9DB;strokeColor=#D6B656;align=left;verticalAlign=top;spacingLeft=8;spacingRight=14;spacingTop=6;spacingBottom=6;fontSize=11;" vertex="1" parent="ecosistema">
+          <mxGeometry x="129" y="556" width="222" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="nota-puertos" value="&lt;span style=&quot;font-size:10.5px;color:#777777;font-style:italic;&quot;&gt;Puertos que publica Docker Compose;&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#777777;font-style:italic;&quot;&gt;dentro de la red todas usan 5432&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;rounded=0;fontSize=10.5;" vertex="1" parent="ecosistema">
+          <mxGeometry x="950" y="826" width="200" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="ruta-auth" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#E67E22;strokeWidth=2;startArrow=none;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;exitX=1;exitY=0.1667;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="ecosistema" source="gateway" target="auth">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ruta-medicos" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#E67E22;strokeWidth=2;startArrow=none;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;exitX=1;exitY=0.3333;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="ecosistema" source="gateway" target="medicos">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ruta-citas" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#E67E22;strokeWidth=2;startArrow=none;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="ecosistema" source="gateway" target="citas">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ruta-pacientes" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#E67E22;strokeWidth=2;startArrow=none;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;exitX=1;exitY=0.6667;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="ecosistema" source="gateway" target="pacientes">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ruta-clinica" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#E67E22;strokeWidth=2;startArrow=none;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;exitX=1;exitY=0.8333;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="ecosistema" source="gateway" target="clinica">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="jdbc-auth" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#444444;strokeWidth=1.5;startArrow=classic;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="ecosistema" source="auth" target="db-auth">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="jdbc-medicos" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#444444;strokeWidth=1.5;startArrow=classic;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="ecosistema" source="medicos" target="db-medicos">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="jdbc-citas" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#444444;strokeWidth=1.5;startArrow=classic;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="ecosistema" source="citas" target="db-citas">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="jdbc-pacientes" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#444444;strokeWidth=1.5;startArrow=classic;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="ecosistema" source="pacientes" target="db-pacientes">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="jdbc-clinica" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#444444;strokeWidth=1.5;startArrow=classic;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="ecosistema" source="clinica" target="db-clinica">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="feign-citas-medicos" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#3F51B5;strokeWidth=2;startArrow=none;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="ecosistema" source="citas" target="medicos">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="feign-citas-pacientes" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#3F51B5;strokeWidth=2;startArrow=classic;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="ecosistema" source="citas" target="pacientes">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="feign-clinica-pacientes" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#3F51B5;strokeWidth=2;startArrow=none;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="ecosistema" source="clinica" target="pacientes">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="feign-clinica-medicos" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#3F51B5;strokeWidth=2;startArrow=none;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;jumpStyle=arc;jumpSize=12;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="ecosistema" source="clinica" target="medicos">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="832" y="751.2" />
+              <mxPoint x="832" y="312.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt-ruta-auth" value="&lt;span style=&quot;font-size:12px;color:#A04F00;font-weight:bold;&quot;&gt;/auth/**&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;rounded=0;fontSize=12;" vertex="1" parent="ecosistema">
+          <mxGeometry x="466" y="215.7659" width="58" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="txt-ruta-medicos" value="&lt;span style=&quot;font-size:12px;color:#A04F00;font-weight:bold;&quot;&gt;/medico/**&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;rounded=0;fontSize=12;" vertex="1" parent="ecosistema">
+          <mxGeometry x="457.5" y="329.1299" width="75" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="txt-ruta-citas" value="&lt;span style=&quot;font-size:12px;color:#A04F00;font-weight:bold;&quot;&gt;/cita/**&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;rounded=0;fontSize=12;" vertex="1" parent="ecosistema">
+          <mxGeometry x="468.5" y="442.5" width="53" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="txt-ruta-pacientes" value="&lt;span style=&quot;font-size:12px;color:#A04F00;font-weight:bold;&quot;&gt;/paciente/**&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;rounded=0;fontSize=12;" vertex="1" parent="ecosistema">
+          <mxGeometry x="454.5" y="555.8701" width="81" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="txt-ruta-clinica" value="&lt;span style=&quot;font-size:12px;color:#A04F00;font-weight:bold;&quot;&gt;/clinica/**&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=#FFFFFF;align=center;verticalAlign=middle;rounded=0;fontSize=12;" vertex="1" parent="ecosistema">
+          <mxGeometry x="460" y="669.2341" width="70" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="txt-feign-1" value="&lt;span style=&quot;font-size:11px;color:#3F51B5;font-weight:bold;&quot;&gt;REST (OpenFeign)&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;spacingLeft=3;fontSize=11;" vertex="1" parent="ecosistema">
+          <mxGeometry x="696" y="363" width="114" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="txt-feign-2" value="&lt;span style=&quot;font-size:11px;color:#3F51B5;font-weight:bold;&quot;&gt;REST (OpenFeign)&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;spacingLeft=3;fontSize=11;" vertex="1" parent="ecosistema">
+          <mxGeometry x="696" y="523" width="114" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="txt-feign-3" value="&lt;span style=&quot;font-size:11px;color:#3F51B5;font-weight:bold;&quot;&gt;REST (OpenFeign)&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;spacingLeft=3;fontSize=11;" vertex="1" parent="ecosistema">
+          <mxGeometry x="696" y="683" width="114" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="txt-feign-carril" value="&lt;span style=&quot;font-size:11px;color:#3F51B5;font-weight:bold;&quot;&gt;REST (OpenFeign)&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;spacingLeft=3;fontSize=11;" vertex="1" parent="ecosistema">
+          <mxGeometry x="836" y="318.8" width="114" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="txt-acceso" value="&lt;span style=&quot;font-size:12px;color:#2E9E44;font-weight:bold;&quot;&gt;✓ HTTP + JWT&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;Bearer token&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:10.5px;color:#777777;font-style:italic;&quot;&gt;(HTTPS en producción)&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=10.5;" vertex="1" parent="ecosistema">
+          <mxGeometry x="6.5" y="402.5" width="127" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="txt-bloqueo-1" value="&lt;span style=&quot;font-size:12px;color:#D93025;font-weight:bold;&quot;&gt;✗ Acceso directo bloqueado&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;GatewayRequestFilter → 403 sin X-Gateway-Request&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;spacingLeft=3;fontSize=11;" vertex="1" parent="ecosistema">
+          <mxGeometry x="18" y="111" width="278" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="txt-bloqueo-2" value="&lt;span style=&quot;font-size:12px;color:#D93025;font-weight:bold;&quot;&gt;✗ Acceso directo bloqueado&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;Solo el gateway agrega X-Gateway-Request,&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;después de validar el JWT (JwtAuthenticationFilter)&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;spacingLeft=3;fontSize=11;" vertex="1" parent="ecosistema">
+          <mxGeometry x="18" y="748.5" width="267" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="cliente" value="&lt;span style=&quot;font-size:13px;color:#222222;font-weight:bold;&quot;&gt;Cliente&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11.5px;color:#444444;&quot;&gt;Frontend Angular&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#666666;&quot;&gt;localhost:4200&lt;/span&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;container=1;recursiveResize=0;collapsible=0;fillColor=#FFF5F7;strokeColor=#DD0031;strokeWidth=2;verticalAlign=bottom;spacingBottom=8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="417" width="160" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="cliente-icono" value="" style="shape=image;html=1;imageAspect=0;aspect=fixed;editable=0;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48Y2lyY2xlIGN4PSIzMiIgY3k9IjIwIiByPSIxMiIgZmlsbD0iIzVGNkI3QSIvPjxwYXRoIGQ9Ik0xMCA1OGMwLTEzIDEwLTIyIDIyLTIyczIyIDkgMjIgMjJ6IiBmaWxsPSIjNUY2QjdBIi8+PC9zdmc+;" vertex="1" parent="cliente">
+          <mxGeometry x="52" y="10" width="56" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="eureka" value="&lt;span style=&quot;font-size:13px;color:#222222;font-weight:bold;&quot;&gt;EUREKA SERVER (8761)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#444444;&quot;&gt;Service Discovery&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#666666;&quot;&gt;SigclinMSEureka&lt;/span&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;container=1;recursiveResize=0;fillColor=#FFFFFF;strokeColor=#6DB33F;strokeWidth=2;verticalAlign=bottom;spacingBottom=8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="990" width="220" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="eureka-icono" value="" style="shape=image;html=1;imageAspect=0;aspect=fixed;editable=0;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIzMSIgZmlsbD0iIzZEQjMzRiIvPjxwYXRoIGQ9Ik0zMiAxM3YxOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMS41IDIwLjVhMTYgMTYgMCAxIDAgMjEgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==;" vertex="1" parent="eureka">
+          <mxGeometry x="86" y="8" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="config" value="&lt;span style=&quot;font-size:13px;color:#222222;font-weight:bold;&quot;&gt;CONFIG SERVER (8888)&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#444444;&quot;&gt;Configuración centralizada&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#666666;&quot;&gt;SigclinMSConfig&lt;/span&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;container=1;recursiveResize=0;fillColor=#FFFFFF;strokeColor=#6DB33F;strokeWidth=2;verticalAlign=bottom;spacingBottom=8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="990" width="220" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="config-icono" value="" style="shape=image;html=1;imageAspect=0;aspect=fixed;editable=0;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIzMSIgZmlsbD0iIzZEQjMzRiIvPjxwYXRoIGQ9Ik0zMiAxM3YxOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMS41IDIwLjVhMTYgMTYgMCAxIDAgMjEgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==;" vertex="1" parent="config">
+          <mxGeometry x="86" y="8" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="leyenda" value="" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;fillColor=#FAFAFA;strokeColor=#BBBBBB;" vertex="1" parent="1">
+          <mxGeometry x="30" y="985" width="505" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="leyenda-titulo" value="&lt;span style=&quot;font-size:12px;color:#222222;font-weight:bold;&quot;&gt;Leyenda&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;spacingLeft=3;fontSize=12;" vertex="1" parent="leyenda">
+          <mxGeometry x="10" y="5.5" width="65" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="leyenda-acceso" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#2E9E44;strokeWidth=3;startArrow=none;startFill=1;startSize=8;endArrow=block;endFill=1;endSize=8;" edge="1" parent="leyenda">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="16" y="39" as="sourcePoint" />
+            <mxPoint x="56" y="39" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leyenda-txt-acceso" value="&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;Acceso permitido (HTTP + JWT)&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;spacingLeft=3;fontSize=11;" vertex="1" parent="leyenda">
+          <mxGeometry x="64" y="30" width="175" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="leyenda-bloqueo" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#D93025;strokeWidth=2;startArrow=none;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;dashed=1;dashPattern=8 5;" edge="1" parent="leyenda">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="16" y="65" as="sourcePoint" />
+            <mxPoint x="56" y="65" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leyenda-x-a" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#D93025;strokeWidth=2.5;startArrow=none;startFill=1;startSize=8;endArrow=none;endFill=1;endSize=8;" edge="1" parent="leyenda">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="29" y="60" as="sourcePoint" />
+            <mxPoint x="39" y="70" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leyenda-x-b" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#D93025;strokeWidth=2.5;startArrow=none;startFill=1;startSize=8;endArrow=none;endFill=1;endSize=8;" edge="1" parent="leyenda">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="29" y="70" as="sourcePoint" />
+            <mxPoint x="39" y="60" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leyenda-txt-bloqueo" value="&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;Acceso directo bloqueado&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;spacingLeft=3;fontSize=11;" vertex="1" parent="leyenda">
+          <mxGeometry x="64" y="56" width="143" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="leyenda-ruta" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#E67E22;strokeWidth=2;startArrow=none;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;" edge="1" parent="leyenda">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="16" y="91" as="sourcePoint" />
+            <mxPoint x="56" y="91" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leyenda-txt-ruta" value="&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;Ruta del gateway (lb:// vía Eureka)&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;spacingLeft=3;fontSize=11;" vertex="1" parent="leyenda">
+          <mxGeometry x="64" y="82" width="185" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="leyenda-feign" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#3F51B5;strokeWidth=2;startArrow=none;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;" edge="1" parent="leyenda">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="261" y="39" as="sourcePoint" />
+            <mxPoint x="301" y="39" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leyenda-txt-feign" value="&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;REST entre servicios (OpenFeign)&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;spacingLeft=3;fontSize=11;" vertex="1" parent="leyenda">
+          <mxGeometry x="309" y="30" width="185" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="leyenda-jdbc" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#444444;strokeWidth=1.5;startArrow=classic;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;" edge="1" parent="leyenda">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="261" y="65" as="sourcePoint" />
+            <mxPoint x="301" y="65" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leyenda-txt-jdbc" value="&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;JDBC: cada servicio con su base&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;spacingLeft=3;fontSize=11;" vertex="1" parent="leyenda">
+          <mxGeometry x="309" y="56" width="178" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="leyenda-infra" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#555555;strokeWidth=2;startArrow=none;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;" edge="1" parent="leyenda">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="261" y="91" as="sourcePoint" />
+            <mxPoint x="301" y="91" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leyenda-txt-infra" value="&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;Registro / configuración&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;spacingLeft=3;fontSize=11;" vertex="1" parent="leyenda">
+          <mxGeometry x="309" y="82" width="132" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="nota-despliegue" value="&lt;span style=&quot;font-size:12px;color:#222222;font-weight:bold;&quot;&gt;Despliegue local&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;• Docker Compose: 13&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;   contenedores en 3 fases&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;• Kubernetes: namespace&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;   sigclin, 13 pods&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;• En Kubernetes solo se&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;   exponen el gateway (:8080) y&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;   Eureka (:8761)&lt;/span&gt;" style="shape=note;size=12;html=1;fillColor=#FFF9DB;strokeColor=#D6B656;align=left;verticalAlign=top;spacingLeft=8;spacingRight=14;spacingTop=6;spacingBottom=6;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="985" width="196" height="127" as="geometry" />
+        </mxCell>
+        <mxCell id="acceso-gateway" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#2E9E44;strokeWidth=3;startArrow=none;startFill=1;startSize=8;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cliente" target="gateway">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bloqueo-auth" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#D93025;strokeWidth=2;startArrow=none;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;dashed=1;dashPattern=8 5;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.2019;entryDx=0;entryDy=0;" edge="1" parent="1" source="cliente" target="auth">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="110" y="141" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bloqueo-clinica" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#D93025;strokeWidth=2;startArrow=none;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;dashed=1;dashPattern=8 5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.7981;entryDx=0;entryDy=0;" edge="1" parent="1" source="cliente" target="clinica">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="110" y="843" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="marca-bloqueo-1-a" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#D93025;strokeWidth=4;startArrow=none;startFill=1;startSize=8;endArrow=none;endFill=1;endSize=8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="679" y="130" as="sourcePoint" />
+            <mxPoint x="701" y="152" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="marca-bloqueo-1-b" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#D93025;strokeWidth=4;startArrow=none;startFill=1;startSize=8;endArrow=none;endFill=1;endSize=8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="679" y="152" as="sourcePoint" />
+            <mxPoint x="701" y="130" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="marca-bloqueo-2-a" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#D93025;strokeWidth=4;startArrow=none;startFill=1;startSize=8;endArrow=none;endFill=1;endSize=8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="679" y="832" as="sourcePoint" />
+            <mxPoint x="701" y="854" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="marca-bloqueo-2-b" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#D93025;strokeWidth=4;startArrow=none;startFill=1;startSize=8;endArrow=none;endFill=1;endSize=8;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="679" y="854" as="sourcePoint" />
+            <mxPoint x="701" y="832" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="registro-eureka" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#555555;strokeWidth=2;startArrow=classic;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;exitX=0.3707;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ecosistema" target="eureka">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="config-ecosistema" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#555555;strokeWidth=2;startArrow=none;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="config" target="ecosistema">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="config-eureka" value="" style="html=1;edgeStyle=none;rounded=1;strokeColor=#555555;strokeWidth=2;startArrow=none;startFill=1;startSize=8;endArrow=classic;endFill=1;endSize=8;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="config" target="eureka">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt-registro" value="&lt;span style=&quot;font-size:11px;color:#333333;&quot;&gt;Registro y descubrimiento (lb://)&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;spacingLeft=3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="678" y="946" width="172" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="txt-config-ecosistema" value="&lt;span style=&quot;font-size:11px;color:#333333;font-weight:bold;&quot;&gt;CONFIGURATION&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;spacingLeft=3;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1118" y="946" width="109" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="txt-config-eureka" value="&lt;span style=&quot;font-size:11px;color:#333333;font-weight:bold;&quot;&gt;CONFIGURATION&lt;/span&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="835.5" y="1027" width="109" height="18" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
