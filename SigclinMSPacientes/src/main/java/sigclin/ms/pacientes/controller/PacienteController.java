@@ -1,37 +1,51 @@
 package sigclin.ms.pacientes.controller;
 
-import sigclin.ms.pacientes.model.Paciente;
-import sigclin.ms.pacientes.service.IPacienteService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import sigclin.ms.pacientes.http.response.CitaByPacienteResponse;
+import sigclin.ms.pacientes.model.Paciente;
+import sigclin.ms.pacientes.service.IPacienteService;
 
+import java.util.List;
+
+/** Vía Gateway: /paciente/** */
 @RestController
-@RequestMapping("api/paciente")
+@RequestMapping("/api/paciente")
+@RequiredArgsConstructor
 public class PacienteController {
 
-    @Autowired
-    private IPacienteService pacienteService;
+    private final IPacienteService pacienteService;
 
     @GetMapping("/all")
-    public ResponseEntity<?> findAll() {
-        return ResponseEntity.ok(pacienteService.findAll());
+    public List<Paciente> findAll() {
+        return pacienteService.findAll();
     }
 
     @PostMapping("/create")
-    @ResponseStatus(HttpStatus.CREATED)
-    public void savePaciente(@RequestBody Paciente paciente) {
-        pacienteService.save(paciente);
+    public ResponseEntity<Paciente> savePaciente(@RequestBody Paciente paciente) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(pacienteService.save(paciente));
     }
 
     @GetMapping("/search/{id}")
-    public ResponseEntity<?> findById(@PathVariable Long id) {
-        return ResponseEntity.ok(pacienteService.findById(id));
+    public Paciente findById(@PathVariable Long id) {
+        return pacienteService.findById(id);
     }
 
     @GetMapping("/search-citas/{pacienteId}")
-    public ResponseEntity<?> findCitasByPacienteId(@PathVariable Long pacienteId) {
-        return ResponseEntity.ok(pacienteService.findCitasByPacienteId(pacienteId));
+    public CitaByPacienteResponse findCitasByPacienteId(@PathVariable Long pacienteId) {
+        return pacienteService.findCitasByPacienteId(pacienteId);
+    }
+
+    @PutMapping("/{id}")
+    public Paciente updatePaciente(@PathVariable Long id, @RequestBody Paciente paciente) {
+        return pacienteService.update(id, paciente);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletePaciente(@PathVariable Long id) {
+        pacienteService.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }
