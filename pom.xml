@@ -56,5 +56,6 @@
     <module>SigclinMSPacientes</module>
     <module>SigclinMSMedicos</module>
     <module>SigclinMSAuth</module>
+    <module>SigclinMSClinica</module>
   </modules>
 </project>

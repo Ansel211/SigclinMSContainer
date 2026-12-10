@@ -1,0 +1,25 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: SigclinMSClinica
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+    properties:
+      # Crea el esquema "auditoria" si la base no se inicializó con postgres-init/Clinica
+      jakarta.persistence.create-database-schemas: true
+
+springdoc:
+  swagger-ui:
+    path: /docs
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
