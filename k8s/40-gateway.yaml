@@ -50,6 +50,12 @@ spec:
                 secretKeyRef:
                   name: sigclin-jwt
                   key: TOKEN_JWT_SECRET
+            # Ver pronto los servicios recién registrados en Eureka (evita el 503 del primer login):
+            # pide el registro cada 5 s (por defecto 30 s) y la caché del balanceador dura 5 s (por defecto 35 s).
+            - name: EUREKA_CLIENT_REGISTRYFETCHINTERVALSECONDS
+              value: "5"
+            - name: SPRING_CLOUD_LOADBALANCER_CACHE_TTL
+              value: "5s"
           startupProbe:
             httpGet:
               path: /actuator/health/liveness

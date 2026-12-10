@@ -310,6 +310,10 @@ services:
       - SPRING_CONFIG_IMPORT=optional:configserver:http://config-server:8888
       - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
       - EUREKA_INSTANCE_PREFER_IP_ADDRESS=true
+      # Ver pronto los servicios recién registrados en Eureka (evita el 503 del primer login):
+      # pide el registro cada 5 s (por defecto 30 s) y la caché del balanceador dura 5 s (por defecto 35 s).
+      - EUREKA_CLIENT_REGISTRYFETCHINTERVALSECONDS=5
+      - SPRING_CLOUD_LOADBALANCER_CACHE_TTL=5s
       - TOKEN_JWT_SECRET=rlwAehxP/vA1hLRRouPqSaT1/+mo1RCWQ++pd/JjeWg=
     depends_on:
       config-server:
