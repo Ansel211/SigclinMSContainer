@@ -1,0 +1,117 @@
+# SigclinMSAuth (equivale a auth-service en docker-compose.yml).
+# Service interno (ClusterIP): desde fuera se entra por el Gateway, que lo encuentra por Eureka.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth-service
+  namespace: sigclin
+  labels:
+    app: auth-service
+    app.kubernetes.io/part-of: sigclin
+    app.kubernetes.io/component: negocio
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: auth-service
+  template:
+    metadata:
+      labels:
+        app: auth-service
+        app.kubernetes.io/part-of: sigclin
+        app.kubernetes.io/component: negocio
+    spec:
+      enableServiceLinks: false
+      # Mismo orden que docker-compose: arranca cuando su base, config-server y eureka-server están listos.
+      initContainers:
+        - name: esperar-dependencias
+          image: postgres:16-alpine  # ya descargada para las bases; trae pg_isready y wget
+          env:
+            - name: PGUSER
+              valueFrom:
+                secretKeyRef:
+                  name: sigclin-db-credenciales
+                  key: POSTGRES_USER
+          command: ["sh", "-c"]
+          args:
+            - |
+              until pg_isready -q -h postgres-auth; do echo "Esperando a postgres-auth..."; sleep 3; done
+              until wget -q -O /dev/null http://config-server:8888/SigclinMSEureka/default; do echo "Esperando a config-server..."; sleep 3; done
+              until wget -q -O /dev/null http://eureka-server:8761/actuator/health/readiness; do echo "Esperando a eureka-server..."; sleep 3; done
+              echo "Dependencias listas."
+      containers:
+        - name: auth-service
+          image: sigclin/auth-service:1.0
+          imagePullPolicy: Never  # imagen local, construida con "docker compose build"
+          ports:
+            - name: http
+              containerPort: 8084
+          envFrom:
+            - configMapRef:
+                name: sigclin-env-comun
+          env:
+            - name: PORT
+              value: "8084"
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:postgresql://postgres-auth:5432/auth_db
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: sigclin-db-credenciales
+                  key: POSTGRES_USER
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: sigclin-db-credenciales
+                  key: POSTGRES_PASSWORD
+            # Clave con la que firma el JWT (el Gateway lo valida con la misma).
+            - name: TOKEN_JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: sigclin-jwt
+                  key: TOKEN_JWT_SECRET
+          # La JVM puede tardar en arrancar: hasta 5 minutos antes de darlo por fallido.
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 60
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: http
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 4
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 768Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: auth-service
+  namespace: sigclin
+  labels:
+    app: auth-service
+    app.kubernetes.io/part-of: sigclin
+    app.kubernetes.io/component: negocio
+spec:
+  type: ClusterIP
+  selector:
+    app: auth-service
+  ports:
+    - name: http
+      port: 8084
+      targetPort: http

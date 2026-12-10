@@ -1,0 +1,97 @@
+# SigclinMSGateway (equivale a gateway en docker-compose.yml): única puerta de entrada.
+# Service LoadBalancer: en Docker Desktop queda en http://localhost:8080, la misma URL que usa
+# el frontend (BACKEND_URL). Respaldo: NodePort 30080 o "kubectl port-forward" (ver DEPLOY_GUIA.md).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  namespace: sigclin
+  labels:
+    app: gateway
+    app.kubernetes.io/part-of: sigclin
+    app.kubernetes.io/component: infraestructura
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gateway
+  template:
+    metadata:
+      labels:
+        app: gateway
+        app.kubernetes.io/part-of: sigclin
+        app.kubernetes.io/component: infraestructura
+    spec:
+      enableServiceLinks: false
+      # Arranca junto con los microservicios de negocio, cuando config-server y eureka-server están listos.
+      initContainers:
+        - name: esperar-dependencias
+          image: postgres:16-alpine  # ya descargada para las bases; trae wget
+          command: ["sh", "-c"]
+          args:
+            - |
+              until wget -q -O /dev/null http://config-server:8888/SigclinMSEureka/default; do echo "Esperando a config-server..."; sleep 3; done
+              until wget -q -O /dev/null http://eureka-server:8761/actuator/health/readiness; do echo "Esperando a eureka-server..."; sleep 3; done
+              echo "Dependencias listas."
+      containers:
+        - name: gateway
+          image: sigclin/gateway:1.0
+          imagePullPolicy: Never  # imagen local, construida con "docker compose build"
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: sigclin-env-comun
+          env:
+            # Valida el JWT con la misma clave con la que lo firma SigclinMSAuth.
+            - name: TOKEN_JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: sigclin-jwt
+                  key: TOKEN_JWT_SECRET
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 60
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: http
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 4
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 768Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway
+  namespace: sigclin
+  labels:
+    app: gateway
+    app.kubernetes.io/part-of: sigclin
+    app.kubernetes.io/component: infraestructura
+spec:
+  type: LoadBalancer
+  selector:
+    app: gateway
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+      nodePort: 30080

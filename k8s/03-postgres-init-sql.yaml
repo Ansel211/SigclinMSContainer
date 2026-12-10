@@ -1,0 +1,376 @@
+# GENERADO por k8s/tools/GenerarSqlConfigMaps.java a partir de postgres-init/ y db/.
+# No editar a mano: si cambian esos scripts, vuelve a ejecutar el generador.
+# Son los mismos archivos que docker-compose.yml monta en /docker-entrypoint-initdb.d.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-auth-init
+  namespace: sigclin
+  labels:
+    app.kubernetes.io/part-of: sigclin
+    app.kubernetes.io/component: base-datos
+data:
+  # postgres-init/Auth/00-init.sql
+  00-init.sql: |-
+    CREATE SEQUENCE IF NOT EXISTS persona_id_seq;
+    CREATE SEQUENCE IF NOT EXISTS rol_id_rol_seq;
+    CREATE SEQUENCE IF NOT EXISTS modulo_id_mod_seq;
+    CREATE SEQUENCE IF NOT EXISTS usuario_id_seq;
+  # db/01.authDb/01.authDb-schema.sql
+  01-schema.sql: |-
+    -- Inicializacion automatica
+    DROP TABLE IF EXISTS usuario;
+    DROP TABLE IF EXISTS rol_modulo;
+    DROP TABLE IF EXISTS modulo;
+    DROP TABLE IF EXISTS rol;
+    DROP TABLE IF EXISTS persona;
+
+    CREATE TABLE IF NOT EXISTS persona (
+        id BIGINT NOT NULL DEFAULT nextval('persona_id_seq'),
+        nombre VARCHAR(100) NOT NULL,
+        apellido VARCHAR(100) NOT NULL,
+        numero_documento VARCHAR(20) UNIQUE,
+        correo VARCHAR(150) UNIQUE,
+        CONSTRAINT persona_pkey PRIMARY KEY (id)
+    );
+
+    CREATE TABLE IF NOT EXISTS rol (
+        id_rol INT NOT NULL DEFAULT nextval('rol_id_rol_seq'),
+        codigo VARCHAR(255) NOT NULL UNIQUE,
+        descripcion VARCHAR(255) NOT NULL,
+        activo BOOLEAN NOT NULL,
+        CONSTRAINT rol_pkey PRIMARY KEY (id_rol)
+    );
+
+    CREATE TABLE IF NOT EXISTS modulo (
+        id_mod INT NOT NULL DEFAULT nextval('modulo_id_mod_seq'),
+        descripcion VARCHAR(255) NOT NULL UNIQUE,
+        url VARCHAR(255) NOT NULL UNIQUE,
+        activo BOOLEAN NOT NULL,
+        orden_opcion INT,
+        CONSTRAINT modulo_pkey PRIMARY KEY (id_mod)
+    );
+
+    CREATE TABLE IF NOT EXISTS rol_modulo (
+        rol_id INT NOT NULL,
+        modulo_id INT NOT NULL,
+        CONSTRAINT rol_modulo_pkey PRIMARY KEY (rol_id, modulo_id),
+        CONSTRAINT fk_rol_modulo_rol FOREIGN KEY (rol_id) REFERENCES rol(id_rol),
+        CONSTRAINT fk_rol_modulo_modulo FOREIGN KEY (modulo_id) REFERENCES modulo(id_mod)
+    );
+
+    CREATE TABLE IF NOT EXISTS usuario (
+        id BIGINT NOT NULL DEFAULT nextval('usuario_id_seq'),
+        email VARCHAR(255) NOT NULL UNIQUE,
+        username VARCHAR(255) NOT NULL UNIQUE,
+        password VARCHAR(255) NOT NULL,
+        estado BOOLEAN DEFAULT TRUE,
+        persona_id BIGINT UNIQUE,
+        rol_id INT,
+        CONSTRAINT usuario_pkey PRIMARY KEY (id),
+        CONSTRAINT fk_usuario_persona FOREIGN KEY (persona_id) REFERENCES persona(id),
+        CONSTRAINT fk_usuario_rol FOREIGN KEY (rol_id) REFERENCES rol(id_rol)
+    );
+  # db/01.authDb/02.authDb-data.sql
+  02-data.sql: |-
+    -- Inicializacion automatica
+    INSERT INTO rol (id_rol, codigo, descripcion, activo)
+    VALUES
+    (1, 'ADMIN', 'Administrador del sistema', true),
+    (2, 'MEDICO', 'Personal médico', true),
+    (3, 'PACIENTE', 'Paciente registrado', true);
+
+    -- url = ruta de Angular (menú y moduloGuard del frontend), no la del Gateway
+    INSERT INTO modulo (id_mod, descripcion, url, activo, orden_opcion)
+    VALUES
+    (1, 'Inicio', '/principal/Inicio', true, 1),
+    (2, 'Gestión de Médicos', '/principal/medicos', true, 2),
+    (3, 'Gestión de Pacientes', '/principal/pacientes', true, 3),
+    (4, 'Gestión de Citas', '/principal/citas', true, 4),
+    (5, 'Calendario de Citas', '/principal/calendario', true, 5),
+    (6, 'Historia Clínica', '/principal/historia-clinica', true, 6),
+    (7, 'Recetas Médicas', '/principal/recetas', true, 7),
+    (8, 'Registrar Rol', '/principal/registrar-rol', true, 8),
+    (9, 'Registrar Módulo', '/principal/registrar-modulo', true, 9),
+    (10, 'Registrar Usuario', '/principal/registrar-usuario', true, 10);
+
+    -- ADMIN: todo. MEDICO: atención clínica. PACIENTE: sus citas.
+    INSERT INTO rol_modulo (rol_id, modulo_id)
+    VALUES
+    (1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (1, 8), (1, 9), (1, 10),
+    (2, 1), (2, 2), (2, 4), (2, 5), (2, 6), (2, 7),
+    (3, 4);
+
+    INSERT INTO persona (id, nombre, apellido, numero_documento, correo)
+    VALUES
+    (1, 'Admin', 'Sigclin', '70000001', 'admin@sigclin.com');
+
+    -- Contraseña BCrypt correspondiente a "123456"
+    INSERT INTO usuario (id, email, username, password, estado, persona_id, rol_id)
+    VALUES
+    (1, 'admin@sigclin.com', 'admin', '$2a$10$CfC8Ztz/.ceOj0ukUs5shecaQa3wgvt1/BZyBkcYTE6nILT7.6zcm', true, 1, 1);
+
+    SELECT setval('rol_id_rol_seq', (SELECT COALESCE(MAX(id_rol), 1) FROM rol));
+    SELECT setval('modulo_id_mod_seq', (SELECT COALESCE(MAX(id_mod), 1) FROM modulo));
+    SELECT setval('persona_id_seq', (SELECT COALESCE(MAX(id), 1) FROM persona));
+    SELECT setval('usuario_id_seq', (SELECT COALESCE(MAX(id), 1) FROM usuario));
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-medicos-init
+  namespace: sigclin
+  labels:
+    app.kubernetes.io/part-of: sigclin
+    app.kubernetes.io/component: base-datos
+data:
+  # postgres-init/Medicos/00-init.sql
+  00-init.sql: |-
+    CREATE SEQUENCE IF NOT EXISTS medicos_id_seq;
+    CREATE SEQUENCE IF NOT EXISTS horario_medico_id_seq;
+  # db/02.medicosDb/01.medicosDb-schema.sql
+  01-schema.sql: |-
+    -- Inicializacion automatica
+    DROP TABLE IF EXISTS horario_medico;
+    DROP TABLE IF EXISTS medicos;
+
+    CREATE TABLE IF NOT EXISTS medicos (
+        id BIGINT NOT NULL DEFAULT nextval('medicos_id_seq'),
+        nombre VARCHAR(255) NOT NULL,
+        especialidad VARCHAR(255) NOT NULL,
+        disponibilidad VARCHAR(255) NOT NULL,
+        CONSTRAINT medicos_pkey PRIMARY KEY (id)
+    );
+
+    CREATE TABLE IF NOT EXISTS horario_medico (
+        id BIGINT NOT NULL DEFAULT nextval('horario_medico_id_seq'),
+        id_medico BIGINT NOT NULL,
+        dia_semana INT NOT NULL,
+        hora_inicio TIME NOT NULL,
+        hora_fin TIME NOT NULL,
+        CONSTRAINT horario_medico_pkey PRIMARY KEY (id),
+        CONSTRAINT fk_horario_medico FOREIGN KEY (id_medico) REFERENCES medicos(id)
+    );
+  # db/02.medicosDb/02.medicosDb-data.sql
+  02-data.sql: |-
+    -- Inicializacion automatica
+    INSERT INTO medicos (id, nombre, especialidad, disponibilidad)
+    VALUES
+    (1, 'Dr. Carlos Mendoza', 'Cardiología', 'DISPONIBLE'),
+    (2, 'Dra. Ana Torres', 'Pediatría', 'DISPONIBLE'),
+    (3, 'Dr. Luis Ramírez', 'Medicina General', 'DISPONIBLE');
+
+    INSERT INTO horario_medico (id, id_medico, dia_semana, hora_inicio, hora_fin)
+    VALUES
+    (1, 1, 1, '08:00:00', '14:00:00'),
+    (2, 1, 3, '08:00:00', '14:00:00'),
+    (3, 2, 2, '09:00:00', '15:00:00'),
+    (4, 3, 4, '10:00:00', '16:00:00');
+
+    SELECT setval('medicos_id_seq', (SELECT COALESCE(MAX(id), 1) FROM medicos));
+    SELECT setval('horario_medico_id_seq', (SELECT COALESCE(MAX(id), 1) FROM horario_medico));
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-pacientes-init
+  namespace: sigclin
+  labels:
+    app.kubernetes.io/part-of: sigclin
+    app.kubernetes.io/component: base-datos
+data:
+  # postgres-init/Pacientes/00-init.sql
+  00-init.sql: |-
+    CREATE SEQUENCE IF NOT EXISTS pacientes_ms_id_seq;
+  # db/03.pacientesDb/01.pacientesDb-schema.sql
+  01-schema.sql: |
+    -- Inicializacion automatica
+    DROP TABLE IF EXISTS pacientes_ms;
+
+    CREATE TABLE IF NOT EXISTS pacientes_ms (
+        id BIGINT NOT NULL DEFAULT nextval('pacientes_ms_id_seq'),
+        nombres VARCHAR(255),
+        apellido_paterno VARCHAR(255),
+        apellido_materno VARCHAR(255),
+        num_documento VARCHAR(255),
+        telefono VARCHAR(255),
+        direccion VARCHAR(255),
+        fecha_nacimiento DATE,
+        CONSTRAINT pacientes_ms_pkey PRIMARY KEY (id)
+    );
+  # db/03.pacientesDb/02.pacientesDb-data.sql
+  02-data.sql: |
+    -- Inicializacion automatica
+    INSERT INTO pacientes_ms (id, nombres, apellido_paterno, apellido_materno, num_documento, telefono, direccion, fecha_nacimiento)
+    VALUES
+    (1, 'Juan', 'Pérez', 'Quispe', '71234561', '987654321', 'Av. Arequipa 123, Lima', '1985-04-12'),
+    (2, 'María', 'González', 'Rojas', '71234562', '987654322', 'Jr. Junín 456, Lima', '1992-09-03'),
+    (3, 'Pedro', 'Sánchez', 'Flores', '71234563', '987654323', 'Av. Brasil 789, Lima', '1978-01-25');
+
+    SELECT setval('pacientes_ms_id_seq', (SELECT COALESCE(MAX(id), 1) FROM pacientes_ms));
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-citas-init
+  namespace: sigclin
+  labels:
+    app.kubernetes.io/part-of: sigclin
+    app.kubernetes.io/component: base-datos
+data:
+  # postgres-init/Citas/00-init.sql
+  00-init.sql: |-
+    CREATE SEQUENCE IF NOT EXISTS citas_ms_id_seq;
+  # db/04.citasDb/01.citasDb-schema.sql
+  01-schema.sql: |
+    -- Inicializacion automatica
+    DROP TABLE IF EXISTS citas_ms;
+
+    CREATE TABLE IF NOT EXISTS citas_ms (
+        id BIGINT NOT NULL DEFAULT nextval('citas_ms_id_seq'),
+        nombre_paciente VARCHAR(255),
+        tipo_consulta VARCHAR(255),
+        fecha DATE,
+        hora_inicio TIME,
+        duracion_minutos INT DEFAULT 30,
+        estado VARCHAR(255),
+        paciente_id BIGINT,
+        medico_id BIGINT,
+        CONSTRAINT citas_ms_pkey PRIMARY KEY (id)
+    );
+  # db/04.citasDb/02.citasDb-data.sql
+  02-data.sql: |
+    -- Inicializacion automatica
+    INSERT INTO citas_ms (id, nombre_paciente, tipo_consulta, fecha, hora_inicio, duracion_minutos, estado, paciente_id, medico_id)
+    VALUES
+    (1, 'Juan Pérez', 'Consulta general', '2026-12-14', '09:00:00', 30, 'pendiente', 1, 1),
+    (2, 'María González', 'Control', '2026-12-15', '10:30:00', 30, 'pendiente', 2, 2);
+
+    SELECT setval('citas_ms_id_seq', (SELECT COALESCE(MAX(id), 1) FROM citas_ms));
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-clinica-init
+  namespace: sigclin
+  labels:
+    app.kubernetes.io/part-of: sigclin
+    app.kubernetes.io/component: base-datos
+data:
+  # postgres-init/Clinica/00-init.sql
+  00-init.sql: |
+    CREATE SEQUENCE IF NOT EXISTS receta_medica_id_seq;
+    CREATE SEQUENCE IF NOT EXISTS detalle_receta_id_seq;
+    CREATE SEQUENCE IF NOT EXISTS historia_clinica_id_seq;
+    CREATE SCHEMA IF NOT EXISTS auditoria;
+    CREATE SEQUENCE IF NOT EXISTS auditoria.evento_id_evento_seq;
+    CREATE SEQUENCE IF NOT EXISTS auditoria.cambio_id_cambio_seq;
+  # db/05.clinicaDb/01.clinicaDb-schema.sql
+  01-schema.sql: |
+    -- Inicializacion automatica
+    -- Las secuencias y el esquema auditoria se crean en postgres-init/Clinica/00-init.sql
+    DROP TABLE IF EXISTS detalle_receta;
+    DROP TABLE IF EXISTS receta_medica;
+    DROP TABLE IF EXISTS historia_clinica;
+    DROP TABLE IF EXISTS auditoria.cambio;
+    DROP TABLE IF EXISTS auditoria.evento;
+
+    -- id_paciente / id_medico referencian a pacientes_db y medicos_db (otros microservicios): sin FK
+    CREATE TABLE IF NOT EXISTS receta_medica (
+        id BIGINT NOT NULL DEFAULT nextval('receta_medica_id_seq'),
+        fecha_emision DATE NOT NULL,
+        fecha_firma TIMESTAMP NOT NULL,
+        diagnostico TEXT NOT NULL,
+        indicaciones_generales TEXT,
+        codigo_validacion VARCHAR(255) NOT NULL,
+        firmada BOOLEAN NOT NULL DEFAULT TRUE,
+        id_paciente BIGINT NOT NULL,
+        id_medico BIGINT NOT NULL,
+        CONSTRAINT receta_medica_pkey PRIMARY KEY (id),
+        CONSTRAINT receta_medica_codigo_validacion_key UNIQUE (codigo_validacion)
+    );
+
+    CREATE TABLE IF NOT EXISTS detalle_receta (
+        id BIGINT NOT NULL DEFAULT nextval('detalle_receta_id_seq'),
+        medicamento VARCHAR(255) NOT NULL,
+        dosis VARCHAR(255) NOT NULL,
+        frecuencia VARCHAR(255) NOT NULL,
+        duracion VARCHAR(255) NOT NULL,
+        indicaciones VARCHAR(255),
+        id_receta BIGINT NOT NULL,
+        CONSTRAINT detalle_receta_pkey PRIMARY KEY (id),
+        CONSTRAINT fk_detalle_receta_receta FOREIGN KEY (id_receta) REFERENCES receta_medica (id)
+    );
+
+    CREATE TABLE IF NOT EXISTS historia_clinica (
+        id BIGINT NOT NULL DEFAULT nextval('historia_clinica_id_seq'),
+        fecha_atencion DATE NOT NULL,
+        anamnesis TEXT NOT NULL,
+        diagnostico TEXT NOT NULL,
+        tratamiento TEXT,
+        id_paciente BIGINT NOT NULL,
+        id_medico BIGINT NOT NULL,
+        CONSTRAINT historia_clinica_pkey PRIMARY KEY (id)
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_receta_medica_paciente ON receta_medica (id_paciente);
+    CREATE INDEX IF NOT EXISTS idx_detalle_receta_receta ON detalle_receta (id_receta);
+    CREATE INDEX IF NOT EXISTS idx_historia_clinica_paciente ON historia_clinica (id_paciente);
+
+    -- Auditoria (migrada del monolito). email_usuario guarda la cabecera X-User-Email del Gateway.
+    CREATE TABLE IF NOT EXISTS auditoria.evento (
+        id_evento BIGINT NOT NULL DEFAULT nextval('auditoria.evento_id_evento_seq'),
+        nombre_esquema VARCHAR(100) NOT NULL,
+        nombre_tabla VARCHAR(100) NOT NULL,
+        id_registro VARCHAR(150) NOT NULL,
+        id_usuario BIGINT NOT NULL,
+        email_usuario VARCHAR(255),
+        modulo VARCHAR(100),
+        operacion VARCHAR(30) NOT NULL,
+        fecha_evento TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        ip_origen INET,
+        metodo_http VARCHAR(10),
+        endpoint VARCHAR(500),
+        codigo_http INTEGER,
+        resultado VARCHAR(30) NOT NULL,
+        motivo VARCHAR(500),
+        id_interaccion UUID,
+        version_aplicacion VARCHAR(50),
+        CONSTRAINT evento_pkey PRIMARY KEY (id_evento)
+    );
+
+    CREATE TABLE IF NOT EXISTS auditoria.cambio (
+        id_cambio BIGINT NOT NULL DEFAULT nextval('auditoria.cambio_id_cambio_seq'),
+        id_evento BIGINT NOT NULL,
+        nombre_campo VARCHAR(150) NOT NULL,
+        valor_anterior TEXT,
+        valor_nuevo TEXT,
+        CONSTRAINT cambio_pkey PRIMARY KEY (id_cambio),
+        CONSTRAINT fk_cambio_evento FOREIGN KEY (id_evento) REFERENCES auditoria.evento (id_evento)
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_cambio_evento ON auditoria.cambio (id_evento);
+  # db/05.clinicaDb/02.clinicaDb-data.sql
+  02-data.sql: |
+    -- Inicializacion automatica
+    -- Pacientes (1 Juan, 2 María, 3 Pedro) y médicos (1 Cardiología, 3 Medicina General) de db/03 y db/02
+    INSERT INTO receta_medica (id, fecha_emision, fecha_firma, diagnostico, indicaciones_generales, codigo_validacion, firmada, id_paciente, id_medico)
+    VALUES
+    (1, '2026-12-01', '2026-12-01 10:15:00', 'Faringitis aguda', 'Reposo relativo, abundantes líquidos y control en 7 días.', 'SIGCLIN-REC-2026-BBE4C8E1C861', true, 1, 3),
+    (2, '2026-12-03', '2026-12-03 16:40:00', 'Hipertensión arterial esencial', 'Dieta baja en sodio y control de presión arterial en casa.', 'SIGCLIN-REC-2026-E0C46FAD05EB', true, 3, 1);
+
+    INSERT INTO detalle_receta (id, medicamento, dosis, frecuencia, duracion, indicaciones, id_receta)
+    VALUES
+    (1, 'Amoxicilina 500 mg', '1 cápsula', 'Cada 8 horas', '7 días', 'Tomar después de los alimentos', 1),
+    (2, 'Paracetamol 500 mg', '1 tableta', 'Cada 8 horas si hay fiebre', '3 días', NULL, 1),
+    (3, 'Losartán 50 mg', '1 tableta', 'Cada 24 horas', '30 días', 'Tomar por la mañana', 2);
+
+    INSERT INTO historia_clinica (id, fecha_atencion, anamnesis, diagnostico, tratamiento, id_paciente, id_medico)
+    VALUES
+    (1, '2026-12-01', 'Dolor de garganta y fiebre de 38.5 °C desde hace 2 días.', 'Faringitis aguda', 'Amoxicilina 500 mg cada 8 horas por 7 días.', 1, 3),
+    (2, '2026-12-03', 'Cefalea occipital matutina. Presión arterial de 150/95 mmHg en consulta.', 'Hipertensión arterial esencial', 'Losartán 50 mg cada 24 horas y control en 30 días.', 3, 1),
+    (3, '2026-12-04', 'Control anual sin molestias. Refiere actividad física regular.', 'Paciente sano', NULL, 2, 3);
+
+    SELECT setval('receta_medica_id_seq', (SELECT COALESCE(MAX(id), 1) FROM receta_medica));
+    SELECT setval('detalle_receta_id_seq', (SELECT COALESCE(MAX(id), 1) FROM detalle_receta));
+    SELECT setval('historia_clinica_id_seq', (SELECT COALESCE(MAX(id), 1) FROM historia_clinica));

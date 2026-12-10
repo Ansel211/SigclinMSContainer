@@ -1,0 +1,83 @@
+# SigclinMSConfig (equivale a config-server en docker-compose.yml).
+# Sirve los archivos de SigclinMSConfig/src/main/resources/configurations que van dentro de la imagen.
+# Arranca a la vez que las bases de datos: no depende de nada.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: config-server
+  namespace: sigclin
+  labels:
+    app: config-server
+    app.kubernetes.io/part-of: sigclin
+    app.kubernetes.io/component: infraestructura
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: config-server
+  template:
+    metadata:
+      labels:
+        app: config-server
+        app.kubernetes.io/part-of: sigclin
+        app.kubernetes.io/component: infraestructura
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: config-server
+          image: sigclin/config-server:1.0
+          imagePullPolicy: Never  # imagen local, construida con "docker compose build"
+          ports:
+            - name: http
+              containerPort: 8888
+          env:
+            - name: JAVA_TOOL_OPTIONS
+              valueFrom:
+                configMapKeyRef:
+                  name: sigclin-env-comun
+                  key: JAVA_TOOL_OPTIONS
+          # No tiene actuator: se comprueba pidiendo una configuración real, igual que en docker-compose.
+          startupProbe:
+            httpGet:
+              path: /SigclinMSEureka/default
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 60
+          livenessProbe:
+            httpGet:
+              path: /SigclinMSEureka/default
+              port: http
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /SigclinMSEureka/default
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 768Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: config-server
+  namespace: sigclin
+  labels:
+    app: config-server
+    app.kubernetes.io/part-of: sigclin
+    app.kubernetes.io/component: infraestructura
+spec:
+  type: ClusterIP
+  selector:
+    app: config-server
+  ports:
+    - name: http
+      port: 8888
+      targetPort: http

@@ -1,0 +1,103 @@
+# SigclinMSEureka (equivale a eureka-server en docker-compose.yml): registro de servicios.
+# Service LoadBalancer: en Docker Desktop el panel queda en http://localhost:8761
+# (respaldo: NodePort 30761 o "kubectl port-forward", ver DEPLOY_GUIA.md).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eureka-server
+  namespace: sigclin
+  labels:
+    app: eureka-server
+    app.kubernetes.io/part-of: sigclin
+    app.kubernetes.io/component: infraestructura
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: eureka-server
+  template:
+    metadata:
+      labels:
+        app: eureka-server
+        app.kubernetes.io/part-of: sigclin
+        app.kubernetes.io/component: infraestructura
+    spec:
+      enableServiceLinks: false
+      # Mismo orden estricto que docker-compose: primero las 5 bases de datos y config-server.
+      initContainers:
+        - name: esperar-dependencias
+          image: postgres:16-alpine  # ya descargada para las bases; trae pg_isready y wget
+          env:
+            - name: PGUSER
+              valueFrom:
+                secretKeyRef:
+                  name: sigclin-db-credenciales
+                  key: POSTGRES_USER
+          command: ["sh", "-c"]
+          args:
+            - |
+              until pg_isready -q -h postgres-auth; do echo "Esperando a postgres-auth..."; sleep 3; done
+              until pg_isready -q -h postgres-medicos; do echo "Esperando a postgres-medicos..."; sleep 3; done
+              until pg_isready -q -h postgres-pacientes; do echo "Esperando a postgres-pacientes..."; sleep 3; done
+              until pg_isready -q -h postgres-citas; do echo "Esperando a postgres-citas..."; sleep 3; done
+              until pg_isready -q -h postgres-clinica; do echo "Esperando a postgres-clinica..."; sleep 3; done
+              until wget -q -O /dev/null http://config-server:8888/SigclinMSEureka/default; do echo "Esperando a config-server..."; sleep 3; done
+              echo "Dependencias listas."
+      containers:
+        - name: eureka-server
+          image: sigclin/eureka-server:1.0
+          imagePullPolicy: Never  # imagen local, construida con "docker compose build"
+          ports:
+            - name: http
+              containerPort: 8761
+          envFrom:
+            - configMapRef:
+                name: sigclin-env-comun
+          env:
+            - name: EUREKA_INSTANCE_HOSTNAME
+              value: eureka-server
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 60
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: http
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 4
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 768Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: eureka-server
+  namespace: sigclin
+  labels:
+    app: eureka-server
+    app.kubernetes.io/part-of: sigclin
+    app.kubernetes.io/component: infraestructura
+spec:
+  type: LoadBalancer
+  selector:
+    app: eureka-server
+  ports:
+    - name: http
+      port: 8761
+      targetPort: http
+      nodePort: 30761

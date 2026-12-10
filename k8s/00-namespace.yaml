@@ -1,0 +1,8 @@
+# Todo SIGCLIN vive en este namespace. Para borrarlo completo (incluidos los datos):
+#   kubectl delete namespace sigclin
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sigclin
+  labels:
+    app.kubernetes.io/part-of: sigclin

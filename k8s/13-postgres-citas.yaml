@@ -1,0 +1,114 @@
+# Base de datos de SigclinMSCitas (equivale a postgres-citas en docker-compose.yml):
+# volumen persistente + Deployment de PostgreSQL 16 + Service interno (ClusterIP).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pgdata-citas
+  namespace: sigclin
+  labels:
+    app: postgres-citas
+    app.kubernetes.io/part-of: sigclin
+    app.kubernetes.io/component: base-datos
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres-citas
+  namespace: sigclin
+  labels:
+    app: postgres-citas
+    app.kubernetes.io/part-of: sigclin
+    app.kubernetes.io/component: base-datos
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate  # el volumen admite un solo pod: se detiene el anterior antes de crear el nuevo
+  selector:
+    matchLabels:
+      app: postgres-citas
+  template:
+    metadata:
+      labels:
+        app: postgres-citas
+        app.kubernetes.io/part-of: sigclin
+        app.kubernetes.io/component: base-datos
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports:
+            - name: postgres
+              containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              value: citas_db
+            # Subcarpeta dentro del volumen: initdb necesita una carpeta vacía.
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          envFrom:
+            - secretRef:
+                name: sigclin-db-credenciales  # POSTGRES_USER y POSTGRES_PASSWORD
+          # Se comprueba por TCP: mientras corren los scripts de /docker-entrypoint-initdb.d,
+          # Postgres solo escucha por socket local, así que el pod no queda listo antes de tiempo.
+          startupProbe:
+            exec:
+              command: ["sh", "-c", "pg_isready -q -h 127.0.0.1 -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""]
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            exec:
+              command: ["sh", "-c", "pg_isready -q -h 127.0.0.1 -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""]
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            exec:
+              command: ["sh", "-c", "pg_isready -q -h 127.0.0.1 -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""]
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 6
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+          volumeMounts:
+            - name: datos
+              mountPath: /var/lib/postgresql/data
+            # Scripts de 03-postgres-init-sql.yaml: solo se ejecutan cuando el volumen está vacío.
+            - name: scripts-init
+              mountPath: /docker-entrypoint-initdb.d
+              readOnly: true
+      volumes:
+        - name: datos
+          persistentVolumeClaim:
+            claimName: pgdata-citas
+        - name: scripts-init
+          configMap:
+            name: postgres-citas-init
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-citas
+  namespace: sigclin
+  labels:
+    app: postgres-citas
+    app.kubernetes.io/part-of: sigclin
+    app.kubernetes.io/component: base-datos
+spec:
+  type: ClusterIP
+  selector:
+    app: postgres-citas
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: postgres

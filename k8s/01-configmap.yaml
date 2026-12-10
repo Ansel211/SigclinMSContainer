@@ -1,0 +1,18 @@
+# Variables de entorno comunes a los servicios Java: las mismas que pasa docker-compose.yml.
+# La comunicación interna usa los nombres de los Services (config-server, eureka-server, postgres-*),
+# igual que los nombres de servicio en Docker Compose.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: sigclin-env-comun
+  namespace: sigclin
+  labels:
+    app.kubernetes.io/part-of: sigclin
+data:
+  SPRING_CONFIG_IMPORT: "optional:configserver:http://config-server:8888"
+  EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: "http://eureka-server:8761/eureka/"
+  EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+  # Habilita /actuator/health/liveness y /actuator/health/readiness para las probes.
+  MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED: "true"
+  # El heap de la JVM usa como máximo la mitad del límite de memoria del contenedor.
+  JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=50"

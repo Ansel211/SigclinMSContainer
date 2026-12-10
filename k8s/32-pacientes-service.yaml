@@ -1,0 +1,111 @@
+# SigclinMSPacientes (equivale a pacientes-service en docker-compose.yml).
+# Service interno (ClusterIP): desde fuera se entra por el Gateway, que lo encuentra por Eureka.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pacientes-service
+  namespace: sigclin
+  labels:
+    app: pacientes-service
+    app.kubernetes.io/part-of: sigclin
+    app.kubernetes.io/component: negocio
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pacientes-service
+  template:
+    metadata:
+      labels:
+        app: pacientes-service
+        app.kubernetes.io/part-of: sigclin
+        app.kubernetes.io/component: negocio
+    spec:
+      enableServiceLinks: false
+      # Mismo orden que docker-compose: arranca cuando su base, config-server y eureka-server están listos.
+      initContainers:
+        - name: esperar-dependencias
+          image: postgres:16-alpine  # ya descargada para las bases; trae pg_isready y wget
+          env:
+            - name: PGUSER
+              valueFrom:
+                secretKeyRef:
+                  name: sigclin-db-credenciales
+                  key: POSTGRES_USER
+          command: ["sh", "-c"]
+          args:
+            - |
+              until pg_isready -q -h postgres-pacientes; do echo "Esperando a postgres-pacientes..."; sleep 3; done
+              until wget -q -O /dev/null http://config-server:8888/SigclinMSEureka/default; do echo "Esperando a config-server..."; sleep 3; done
+              until wget -q -O /dev/null http://eureka-server:8761/actuator/health/readiness; do echo "Esperando a eureka-server..."; sleep 3; done
+              echo "Dependencias listas."
+      containers:
+        - name: pacientes-service
+          image: sigclin/pacientes-service:1.0
+          imagePullPolicy: Never  # imagen local, construida con "docker compose build"
+          ports:
+            - name: http
+              containerPort: 8082
+          envFrom:
+            - configMapRef:
+                name: sigclin-env-comun
+          env:
+            - name: PORT
+              value: "8082"
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:postgresql://postgres-pacientes:5432/pacientes_db
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: sigclin-db-credenciales
+                  key: POSTGRES_USER
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: sigclin-db-credenciales
+                  key: POSTGRES_PASSWORD
+          # La JVM puede tardar en arrancar: hasta 5 minutos antes de darlo por fallido.
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 60
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: http
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 4
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 768Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pacientes-service
+  namespace: sigclin
+  labels:
+    app: pacientes-service
+    app.kubernetes.io/part-of: sigclin
+    app.kubernetes.io/component: negocio
+spec:
+  type: ClusterIP
+  selector:
+    app: pacientes-service
+  ports:
+    - name: http
+      port: 8082
+      targetPort: http
