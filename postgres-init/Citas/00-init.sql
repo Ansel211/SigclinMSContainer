@@ -1,0 +1,1 @@
+CREATE SEQUENCE IF NOT EXISTS citas_ms_id_seq;

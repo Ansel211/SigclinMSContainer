@@ -1,0 +1,2 @@
+CREATE SEQUENCE IF NOT EXISTS medicos_id_seq;
+CREATE SEQUENCE IF NOT EXISTS horario_medico_id_seq;

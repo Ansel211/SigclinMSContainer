@@ -1,0 +1,1 @@
+CREATE SEQUENCE IF NOT EXISTS pacientes_ms_id_seq;

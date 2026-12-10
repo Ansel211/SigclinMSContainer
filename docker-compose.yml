@@ -1,0 +1,234 @@
+services:
+  # --- BASES DE DATOS AISLADAS (PostgreSQL 16) ---
+  postgres-auth:
+    image: postgres:16-alpine
+    container_name: postgres-auth
+    ports:
+      - "5433:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=auth_db
+    volumes:
+      - ./postgres-init/Auth/00-init.sql:/docker-entrypoint-initdb.d/00-init.sql
+      - ./db/01.authDb/01.authDb-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./db/01.authDb/02.authDb-data.sql:/docker-entrypoint-initdb.d/02-data.sql
+      - pgdata-auth:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d auth_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  postgres-medicos:
+    image: postgres:16-alpine
+    container_name: postgres-medicos
+    ports:
+      - "5434:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=medicos_db
+    volumes:
+      - ./postgres-init/Medicos/00-init.sql:/docker-entrypoint-initdb.d/00-init.sql
+      - ./db/02.medicosDb/01.medicosDb-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./db/02.medicosDb/02.medicosDb-data.sql:/docker-entrypoint-initdb.d/02-data.sql
+      - pgdata-medicos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d medicos_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  postgres-pacientes:
+    image: postgres:16-alpine
+    container_name: postgres-pacientes
+    ports:
+      - "5435:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=pacientes_db
+    volumes:
+      - ./postgres-init/Pacientes/00-init.sql:/docker-entrypoint-initdb.d/00-init.sql
+      - ./db/03.pacientesDb/01.pacientesDb-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./db/03.pacientesDb/02.pacientesDb-data.sql:/docker-entrypoint-initdb.d/02-data.sql
+      - pgdata-pacientes:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pacientes_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  postgres-citas:
+    image: postgres:16-alpine
+    container_name: postgres-citas
+    ports:
+      - "5436:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=citas_db
+    volumes:
+      - ./postgres-init/Citas/00-init.sql:/docker-entrypoint-initdb.d/00-init.sql
+      - ./db/04.citasDb/01.citasDb-schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./db/04.citasDb/02.citasDb-data.sql:/docker-entrypoint-initdb.d/02-data.sql
+      - pgdata-citas:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d citas_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # --- INFRAESTRUCTURA SPRING CLOUD ---
+  config-server:
+    build: ./SigclinMSConfig
+    container_name: config-server
+    ports:
+      - "8888:8888"
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8888/SigclinMSEureka/default || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  eureka-server:
+    build: ./SigclinMSEureka
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    environment:
+      - SPRING_CONFIG_IMPORT=optional:configserver:http://config-server:8888
+      - EUREKA_INSTANCE_HOSTNAME=eureka-server
+    depends_on:
+      config-server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8761/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # --- MICROSERVICIOS DE NEGOCIO ---
+  auth-service:
+    build: ./SigclinMSAuth
+    container_name: auth-service
+    ports:
+      - "8084:8084"
+    environment:
+      - PORT=8084
+      - SPRING_CONFIG_IMPORT=optional:configserver:http://config-server:8888
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - EUREKA_INSTANCE_PREFER_IP_ADDRESS=true
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-auth:5432/auth_db
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres
+      - TOKEN_JWT_SECRET=rlwAehxP/vA1hLRRouPqSaT1/+mo1RCWQ++pd/JjeWg=
+    depends_on:
+      postgres-auth:
+        condition: service_healthy
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+
+  medicos-service:
+    build: ./SigclinMSMedicos
+    container_name: medicos-service
+    ports:
+      - "8083:8083"
+    environment:
+      - PORT=8083
+      - SPRING_CONFIG_IMPORT=optional:configserver:http://config-server:8888
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - EUREKA_INSTANCE_PREFER_IP_ADDRESS=true
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-medicos:5432/medicos_db
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres
+      - TOKEN_JWT_SECRET=rlwAehxP/vA1hLRRouPqSaT1/+mo1RCWQ++pd/JjeWg=
+    depends_on:
+      postgres-medicos:
+        condition: service_healthy
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+
+  pacientes-service:
+    build: ./SigclinMSPacientes
+    container_name: pacientes-service
+    ports:
+      - "8082:8082"
+    environment:
+      - PORT=8082
+      - SPRING_CONFIG_IMPORT=optional:configserver:http://config-server:8888
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - EUREKA_INSTANCE_PREFER_IP_ADDRESS=true
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-pacientes:5432/pacientes_db
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres
+      - TOKEN_JWT_SECRET=rlwAehxP/vA1hLRRouPqSaT1/+mo1RCWQ++pd/JjeWg=
+    depends_on:
+      postgres-pacientes:
+        condition: service_healthy
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+
+  citas-service:
+    build: ./SigclinMSCitas
+    container_name: citas-service
+    ports:
+      - "8081:8081"
+    environment:
+      - PORT=8082
+      - SPRING_CONFIG_IMPORT=optional:configserver:http://config-server:8888
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - EUREKA_INSTANCE_PREFER_IP_ADDRESS=true
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-citas:5432/citas_db
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres
+      - TOKEN_JWT_SECRET=rlwAehxP/vA1hLRRouPqSaT1/+mo1RCWQ++pd/JjeWg=
+    depends_on:
+      postgres-citas:
+        condition: service_healthy
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      medicos-service:
+        condition: service_started
+      pacientes-service:
+        condition: service_started
+
+  # --- API GATEWAY ---
+  gateway:
+    build: ./SigclinMSGateway
+    container_name: gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_CONFIG_IMPORT=optional:configserver:http://config-server:8888
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - EUREKA_INSTANCE_PREFER_IP_ADDRESS=true
+      - TOKEN_JWT_SECRET=rlwAehxP/vA1hLRRouPqSaT1/+mo1RCWQ++pd/JjeWg=
+    depends_on:
+      config-server:
+        condition: service_healthy
+      eureka-server:
+        condition: service_healthy
+      auth-service:
+        condition: service_started
+      medicos-service:
+        condition: service_started
+      pacientes-service:
+        condition: service_started
+      citas-service:
+        condition: service_started
+
+volumes:
+  pgdata-auth:
+  pgdata-medicos:
+  pgdata-pacientes:
+  pgdata-citas:
