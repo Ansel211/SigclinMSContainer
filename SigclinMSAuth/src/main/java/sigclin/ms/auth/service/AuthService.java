@@ -23,9 +23,15 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtService;
 
+    // Mismo mensaje para email inexistente y contraseña incorrecta: no revela qué cuentas existen
+    private static final String CREDENCIALES_INVALIDAS = "Correo o contraseña incorrectos.";
+
     public AuthResponseDTO login(AuthRequestDTO request) {
+        if (request.getEmail() == null || request.getPassword() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Debe ingresar correo y contraseña.");
+        }
         var usuario = usuarioRepository.findByEmail(request.getEmail().trim())
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Email no encontrado: " + request.getEmail()));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, CREDENCIALES_INVALIDAS));
 
         if (usuario.getEstado() == null || !usuario.getEstado()) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "El usuario se encuentra inactivo. Contacte al administrador.");
@@ -35,7 +41,7 @@ public class AuthService {
                 || request.getPassword().equals(usuario.getPassword());
 
         if (!passwordMatches) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Contraseña incorrecta");
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, CREDENCIALES_INVALIDAS);
         }
 
         List<Modulo> modules = Collections.emptyList();
