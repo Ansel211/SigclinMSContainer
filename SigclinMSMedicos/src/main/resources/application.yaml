@@ -1,0 +1,48 @@
+server:
+  port: ${PORT}
+
+spring:
+  application:
+    name: SigclinMSMedicos
+  config:
+    import:
+      - 'optional:configserver:http://localhost:8888'
+      - 'optional:file:SigclinMSMedicos/.env[.properties]'
+      - 'optional:file:.env[.properties]'
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+
+springdoc:
+  swagger-ui:
+    path: /docs
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,beans
+  endpoint:
+    health:
+      show-details: always
+  server:
+    port: ${PORT}
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: ${spring.application.name}
+    description: "Microservicio Medicos"
+    version: 1.0.0
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/

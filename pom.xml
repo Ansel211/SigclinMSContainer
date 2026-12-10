@@ -54,5 +54,7 @@
     <module>SigclinMSGateway</module>
     <module>SigclinMSCitas</module>
     <module>SigclinMSPacientes</module>
+    <module>SigclinMSMedicos</module>
+    <module>SigclinMSAuth</module>
   </modules>
 </project>

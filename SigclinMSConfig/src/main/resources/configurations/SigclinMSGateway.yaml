@@ -10,19 +10,34 @@ spring:
         webflux:
           default-filters:
             - AddRequestHeader=X-Gateway-Request, true
+          discovery:
+            locator:
+              enabled: true
           routes:
             - id: citas
               uri: lb://SIGCLINMSCITAS
               predicates:
                 - Path=/cita/**
               filters:
-                - RewritePath=/cita/(?<segment>.*), /api/cita/$\{segment}
+                - RewritePath=/cita/(?<segment>.*), /api/cita/${segment}
             - id: pacientes
               uri: lb://SIGCLINMSPACIENTES
               predicates:
                 - Path=/paciente/**
               filters:
-                - RewritePath=/paciente/(?<segment>.*), /api/paciente/$\{segment}
+                - RewritePath=/paciente/(?<segment>.*), /api/paciente/${segment}
+            - id: medicos
+              uri: lb://SIGCLINMSMEDICOS
+              predicates:
+                - Path=/medico/**
+              filters:
+                - RewritePath=/medico/(?<segment>.*), /api/medico/${segment}
+            - id: auth
+              uri: lb://SIGCLINMSAUTH
+              predicates:
+                - Path=/auth/**
+              filters:
+                - RewritePath=/auth/(?<segment>.*), /api/auth/${segment}
 
 eureka:
   instance:
