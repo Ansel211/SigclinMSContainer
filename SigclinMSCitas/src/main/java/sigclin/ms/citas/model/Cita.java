@@ -19,4 +19,7 @@ public class Cita {
 
     @Column(name = "paciente_id")
     private Long pacienteId;
+
+    @Column(name = "medico_id")
+    private Long medicoId;
 }
