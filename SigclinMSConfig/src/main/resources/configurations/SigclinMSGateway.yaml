@@ -8,6 +8,21 @@ spring:
     gateway:
       server:
         webflux:
+          globalcors:
+            # Responde también preflights (OPTIONS) que no coincidan con ninguna ruta
+            add-to-simple-url-handler-mapping: true
+            cors-configurations:
+              '[/**]':
+                allowed-origins:
+                  - "http://localhost:4200"
+                allowed-methods:
+                  - GET
+                  - POST
+                  - PUT
+                  - DELETE
+                  - OPTIONS
+                allowed-headers: "*"
+                max-age: 3600
           default-filters:
             - AddRequestHeader=X-Gateway-Request, true
           discovery:
@@ -38,6 +53,16 @@ spring:
                 - Path=/auth/**
               filters:
                 - RewritePath=/auth/(?<segment>.*), /api/auth/${segment}
+            - id: clinica
+              uri: lb://SIGCLINMSCLINICA
+              predicates:
+                - Path=/clinica/**
+              filters:
+                - RewritePath=/clinica/(?<segment>.*), /api/clinica/${segment}
+
+# Misma clave que usa SigclinMSAuth para firmar los tokens
+jwt:
+  secret: ${TOKEN_JWT_SECRET}
 
 eureka:
   instance:

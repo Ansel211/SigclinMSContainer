@@ -4,4 +4,11 @@ spring:
   application:
     name: SigclinMSGateway
   config:
-    import: "optional:configserver:http://localhost:8888"  
+    import:
+      - 'optional:configserver:http://localhost:8888'
+      - 'optional:file:SigclinMSGateway/.env[.properties]'
+      - 'optional:file:.env[.properties]'
+
+# Clave compartida con SigclinMSAuth para validar los JWT
+jwt:
+  secret: ${TOKEN_JWT_SECRET}
